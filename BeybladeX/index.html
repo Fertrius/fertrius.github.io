@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyblade X — каталог усіх наборів</title>
+<meta name="claude:search" content="Фан-каталог усіх наборів дзиґ Beyblade X (лінії BX, UX, CX): стартові набори, бустери, арени й пускачі з фото та описами українською. Можна шукати, фільтрувати за лінією, категорією та типом (атака, захист, витривалість, баланс) і відкривати картку товару з ціною й датою виходу. Темний дизайн у стилі аніме-постера.">
+<style>
+:root{
+  --bg:#0b0f1a; --panel:#141a2a; --panel2:#1b2338; --line:#2a3452; --text:#eef2ff; --muted:#9aa6c7;
+  --accent:#ff3b3b; --accent2:#ffb000;
+  --attack:#ff4d4d; --defense:#3d8bff; --stamina:#2ecc71; --balance:#b46bff;
+  --bx:#ff3b3b; --ux:#ffb000; --cx:#00c2ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* hero */
+header.hero{position:relative;overflow:hidden;padding:56px 0 40px;border-bottom:1px solid var(--line);
+  background:radial-gradient(900px 400px at 85% -10%,rgba(255,59,59,.28),transparent 60%),
+             radial-gradient(700px 400px at 0% 120%,rgba(0,194,255,.18),transparent 60%),var(--bg)}
+.hero .x{position:absolute;right:-60px;top:-40px;font:900 380px/1 system-ui;color:rgba(255,255,255,.03);pointer-events:none;letter-spacing:-20px}
+.hero h1{margin:0 0 10px;font-size:clamp(34px,6vw,64px);line-height:1.05;letter-spacing:-1px}
+.hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;max-width:720px;color:var(--muted);font-size:18px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.stat b{display:block;font-size:30px;line-height:1}
+.stat small{color:var(--muted)}
+nav.top{display:flex;gap:18px;margin-top:22px;flex-wrap:wrap}
+nav.top a{color:var(--muted);text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
+nav.top a:hover{color:var(--text);border-color:var(--accent)}
+
+/* guide */
+section{padding:44px 0}
+h2{font-size:28px;margin:0 0 18px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card-i{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card-i h3{margin:0 0 6px;font-size:18px}
+.card-i p{margin:0;color:var(--muted);font-size:15px}
+.card-i .tag{display:inline-block;font-weight:800;font-size:13px;padding:2px 8px;border-radius:6px;margin-bottom:8px;color:#0b0f1a}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}
+.part{display:flex;gap:12px;align-items:flex-start}
+.part .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-weight:800}
+
+/* catalog controls */
+.controls{position:sticky;top:0;z-index:5;background:rgba(11,15,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row+.row{margin-top:10px}
+input[type=search],select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+input[type=search]{flex:1 1 260px;min-width:200px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;font-weight:600}
+.chip:hover{color:var(--text)}
+.chip[aria-pressed=true]{background:var(--text);color:#0b0f1a;border-color:var(--text)}
+.count{color:var(--muted);font-size:14px;margin-left:auto}
+label.tog{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px;cursor:pointer}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:22px 0 60px}
+.bey{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,border-color .15s,box-shadow .15s;text-align:left;color:inherit;font:inherit;padding:0}
+.bey:hover,.bey:focus-visible{transform:translateY(-3px);border-color:#4a5a8a;box-shadow:0 10px 30px rgba(0,0,0,.35);outline:none}
+.bey .pic{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#ffffff 0,#e9edf7 70%);display:grid;place-items:center;position:relative}
+.bey .pic img{width:88%;height:88%;object-fit:contain}
+.bey .badges{position:absolute;left:8px;top:8px;display:flex;gap:4px;flex-wrap:wrap}
+.b{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;color:#fff;letter-spacing:.3px}
+.b.BX{background:var(--bx)} .b.UX{background:var(--ux);color:#1a1300} .b.CX{background:var(--cx);color:#001a24}
+.b.lim{background:#111;border:1px solid #444}
+.b.left{background:#444}
+.bey .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.bey .code{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+.bey .name{font-weight:800;font-size:16px;line-height:1.25}
+.bey .meta{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.type{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:12px}
+.type i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.t-attack i{background:var(--attack)} .t-defense i{background:var(--defense)} .t-stamina i{background:var(--stamina)} .t-balance i{background:var(--balance)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+
+/* modal */
+dialog{border:none;padding:0;border-radius:18px;background:var(--panel);color:var(--text);max-width:860px;width:calc(100% - 24px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.m{display:grid;grid-template-columns:1fr 1.1fr}
+.m .pic{background:radial-gradient(circle at 50% 45%,#fff 0,#e6ebf6 75%);display:grid;place-items:center;padding:20px;min-height:320px}
+.m .pic img{max-width:100%;max-height:420px;object-fit:contain}
+.m .info{padding:26px 26px 22px;position:relative}
+.m h3{margin:6px 0 2px;font-size:26px;line-height:1.15}
+.m .jp{color:var(--muted);font-size:14px;margin-bottom:12px}
+.m .desc{font-size:16px;margin:12px 0 16px}
+.m dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 18px;font-size:14px}
+.m dt{color:var(--muted)}
+.m dd{margin:0;font-weight:600}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--accent),#ff6a3b);color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:10px}
+.close{position:absolute;right:12px;top:10px;background:none;border:none;color:var(--muted);font-size:28px;cursor:pointer;line-height:1}
+.close:hover{color:var(--text)}
+@media (max-width:720px){.m{grid-template-columns:1fr}.m .pic{min-height:220px}.m .pic img{max-height:260px}}
+
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:24px 0 40px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="x" aria-hidden="true">X</div>
+  <div class="wrap">
+    <h1><span>Beyblade X</span><br>каталог усіх наборів</h1>
+    <p>Усі дзиґи, стартові набори, бустери, арени й пускачі покоління Beyblade X — з фото, описом українською, типом і датою виходу.</p>
+    <div class="stats" id="stats"></div>
+    <nav class="top"><a href="#guide">Як це працює</a><a href="#catalog">Каталог</a></nav>
+  </div>
+</header>
+
+<main>
+<section id="guide">
+  <div class="wrap">
+    <h2>Що треба знати про Beyblade X</h2>
+    <div class="guide">
+      <div class="card-i"><span class="tag" style="background:var(--bx);color:#fff">BX</span><h3>Basic Line</h3><p>Базова лінія. Збалансована вага, класичні дзиґи на кшталт Dran Sword, Hells Scythe, Wizard Arrow, Knight Shield.</p></div>
+      <div class="card-i"><span class="tag" style="background:var(--ux)">UX</span><h3>Unique Line</h3><p>Метал зосереджено по краю леза, тому кожна дзиґа має одну дуже сильну особливість.</p></div>
+      <div class="card-i"><span class="tag" style="background:var(--cx)">CX</span><h3>Custom Line</h3><p>Лезо розбирається на кілька частин. Комбінуйте їх і збирайте власну дзиґу.</p></div>
+    </div>
+    <div class="parts">
+      <div class="part"><span class="n">1</span><div><b>Blade (лезо)</b><br><span style="color:var(--muted)">Верхня частина. Від неї залежить, як дзиґа б'є і як тримає удари.</span></div></div>
+      <div class="part"><span class="n">2</span><div><b>Ratchet (храповик)</b><br><span style="color:var(--muted)">Наприклад «3-60»: 3 зубці, висота 6,0 мм.</span></div></div>
+      <div class="part"><span class="n">3</span><div><b>Bit (біт)</b><br><span style="color:var(--muted)">Наконечник знизу. Від нього залежить, як дзиґа рухається: F — Flat, B — Ball, N — Needle тощо.</span></div></div>
+    </div>
+    <div class="guide" style="margin-top:16px">
+      <div class="card-i"><h3 class="type t-attack"><i></i> Атака</h3><p>Швидкі X-ривки і сильні удари, щоб виштовхнути або розбити суперника.</p></div>
+      <div class="card-i"><h3 class="type t-defense"><i></i> Захист</h3><p>Стоїть у центрі арени й поглинає або відбиває удари.</p></div>
+      <div class="card-i"><h3 class="type t-stamina"><i></i> Витривалість</h3><p>Крутиться найдовше і перемагає, коли суперник зупиняється.</p></div>
+      <div class="card-i"><h3 class="type t-balance"><i></i> Баланс</h3><p>Поєднує кілька стилів і підлаштовується під суперника.</p></div>
+    </div>
+  </div>
+</section>
+
+<div id="catalog" class="controls">
+  <div class="wrap">
+    <div class="row">
+      <input type="search" id="q" placeholder="Пошук: назва, код (BX-01), опис…" aria-label="Пошук">
+      <select id="sort" aria-label="Сортування">
+        <option value="date-desc">Спочатку нові</option>
+        <option value="date-asc">Спочатку старі</option>
+        <option value="code">За кодом</option>
+        <option value="price-asc">Ціна ↑</option>
+        <option value="price-desc">Ціна ↓</option>
+        <option value="name">За назвою</option>
+      </select>
+      <label class="tog"><input type="checkbox" id="lim" checked> лімітовані</label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="row">
+      <div class="chips" data-f="series"></div>
+      <div class="chips" data-f="cat"></div>
+      <div class="chips" data-f="type"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div class="grid" id="grid"></div></div>
+</main>
+
+<dialog id="dlg">
+  <div class="m">
+    <div class="pic"><img id="d-img" alt=""></div>
+    <div class="info">
+      <button class="close" id="d-close" aria-label="Закрити">×</button>
+      <div id="d-badges" class="badges" style="display:flex;gap:4px"></div>
+      <h3 id="d-name"></h3>
+      <div class="jp" id="d-jp"></div>
+      <p class="desc" id="d-desc"></p>
+      <dl id="d-dl"></dl>
+      <a class="btn" id="d-url" target="_blank" rel="noopener">Офіційна сторінка ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    Фото, ціни та дати виходу взято з офіційного сайту Takara Tomy (beyblade.takaratomy.co.jp). Ціни вказано в японських єнах. Це фан-каталог, він не пов'язаний із Takara Tomy чи Hasbro. Beyblade™ © Takara Tomy.
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+const BEYS = window.BEYS;
+const CAT = {starter:'Стартовий набір',booster:'Бустер',random:'Випадковий бустер',set:'Набір',double:'Подвійний набір',tool:'Арени й аксесуари'};
+const TYPE = {attack:'Атака',defense:'Захист',stamina:'Витривалість',balance:'Баланс'};
+const SERIES = {BX:'BX',UX:'UX',CX:'CX'};
+const state = {q:'',series:new Set(),cat:new Set(),type:new Set(),lim:true,sort:'date-desc'};
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDate = d=>d? d.split('-').reverse().join('.') : '—';
+
+// stats
+const n = f=>BEYS.filter(f).length;
+$('#stats').innerHTML = [
+  [BEYS.length,'товарів'],[n(b=>b.cat==='starter'||b.cat==='double'),'стартових наборів'],
+  [n(b=>b.cat==='booster'||b.cat==='random'),'бустерів'],[n(b=>b.cat==='set'),'великих наборів'],[n(b=>b.cat==='tool'),'арен і аксесуарів']
+].map(([v,l])=>`<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('');
+
+// chips
+function chips(key,map){
+  const el = document.querySelector(`.chips[data-f=${key}]`);
+  el.innerHTML = Object.entries(map).map(([k,v])=>`<button class="chip" aria-pressed="false" data-k="${k}">${key==='type'?`<span class="type t-${k}"><i></i>${v}</span>`:v}</button>`).join('');
+  el.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on);
+    on?state[key].add(b.dataset.k):state[key].delete(b.dataset.k); render();
+  });
+}
+chips('series',SERIES); chips('cat',CAT); chips('type',TYPE);
+$('#q').addEventListener('input',e=>{state.q=e.target.value.trim().toLowerCase();render()});
+$('#sort').addEventListener('change',e=>{state.sort=e.target.value;render()});
+$('#lim').addEventListener('change',e=>{state.lim=e.target.checked;render()});
+
+function badges(b){
+  return `<span class="b ${b.series}">${b.series}</span>`+(b.left?'<span class="b left">↺ ліве</span>':'')+(b.limited?'<span class="b lim">LIMITED</span>':'');
+}
+function render(){
+  let list = BEYS.filter(b=>
+    (!state.series.size||state.series.has(b.series)) &&
+    (!state.cat.size||state.cat.has(b.cat)) &&
+    (!state.type.size||state.type.has(b.type)) &&
+    (state.lim||!b.limited) &&
+    (!state.q||(b.name+' '+b.code+' '+b.jp+' '+b.desc).toLowerCase().includes(state.q)));
+  const s=state.sort;
+  list.sort((a,b)=> s==='date-asc'?a.date.localeCompare(b.date)||a.id-b.id
+    : s==='date-desc'?b.date.localeCompare(a.date)||b.id-a.id
+    : s==='price-asc'?a.price-b.price : s==='price-desc'?b.price-a.price
+    : s==='name'?a.name.localeCompare(b.name)
+    : (a.code==='BX-00'||a.code.endsWith('-00'))-(b.code==='BX-00'||b.code.endsWith('-00')) || a.code.localeCompare(b.code) || a.id-b.id);
+  $('#count').textContent = `Знайдено: ${list.length}`;
+  $('#grid').innerHTML = list.length ? list.map(b=>`
+    <button class="bey" data-id="${b.id}">
+      <div class="pic"><div class="badges">${badges(b)}</div><img src="${b.img}" alt="${esc(b.name)}" loading="lazy"></div>
+      <div class="body">
+        <div class="code">${esc(b.code)} · ${CAT[b.cat]}</div>
+        <div class="name">${esc(b.name)}</div>
+        <div class="meta">${b.type?`<span class="type t-${b.type}"><i></i>${TYPE[b.type]}</span>`:'<span></span>'}<span>¥${b.price.toLocaleString('uk-UA')}</span></div>
+      </div>
+    </button>`).join('') : '<div class="empty">Нічого не знайдено. Спробуйте змінити фільтри.</div>';
+}
+render();
+
+// modal
+const dlg=$('#dlg');
+$('#grid').addEventListener('click',e=>{
+  const c=e.target.closest('.bey'); if(!c) return;
+  const b=BEYS.find(x=>x.id==c.dataset.id);
+  $('#d-img').src=b.img; $('#d-img').alt=b.name;
+  $('#d-badges').innerHTML=badges(b);
+  $('#d-name').textContent=b.name;
+  $('#d-jp').textContent=b.code+' · '+b.jp;
+  $('#d-desc').textContent=b.desc;
+  $('#d-dl').innerHTML=[['Категорія',CAT[b.cat]],['Лінія',b.series],['Тип',b.type?TYPE[b.type]+(b.left?' (ліве обертання)':''):'—'],
+    ['Ціна в Японії','¥'+b.price.toLocaleString('uk-UA')],['Дата виходу',fmtDate(b.date)]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('#d-url').href=b.url;
+  dlg.showModal();
+});
+$('#d-close').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
