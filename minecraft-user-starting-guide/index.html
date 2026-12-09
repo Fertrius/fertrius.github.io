@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minecraft: гайд для новачка — як вижити з першого дня</title>
+<meta name="description" content="Покроковий гайд для новачка в Minecraft: перший день, перша ніч, крафти, їжа, моби, руди та підготовка до Незеру. З чеклістом прогресу.">
+<style>
+:root{
+  --bg:#13161c; --panel:#1c2129; --panel2:#242b36; --line:#323b49; --text:#eef1f5; --muted:#9aa5b5;
+  --grass:#5fb33a; --dirt:#8a5a35; --stone:#8b8f96; --sky:#5aa9e6; --gold:#f2c14e; --red:#e0524a; --purple:#a06cd5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:var(--sky)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header.hero{padding:48px 0 32px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#2b5d86 0%,#3f7fae 45%,transparent 46%),
+  linear-gradient(180deg,transparent 46%,var(--grass) 46%,var(--grass) 52%,var(--dirt) 52%,#5b3a22 100%)}
+.hero-card{background:rgba(19,22,28,.88);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:760px;backdrop-filter:blur(4px)}
+.hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,46px);line-height:1.1}
+.hero h1 span{color:var(--grass)}
+.hero p{margin:0;color:var(--muted);font-size:17px}
+.progress{margin-top:16px}
+.bar{height:12px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--grass),var(--gold));transition:width .3s}
+.progress small{color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(19,22,28,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:thin}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600}
+nav.toc a:hover{border-color:var(--grass)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:26px;margin:0 0 6px}
+h2 .n{display:inline-block;min-width:34px;height:34px;line-height:34px;text-align:center;border-radius:8px;background:var(--grass);color:#10200a;margin-right:8px;font-size:18px}
+.lead{color:var(--muted);margin:0 0 18px}
+h3{margin:0 0 8px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card p{margin:0;color:#d5dbe4}
+.card ul{margin:6px 0 0;padding-left:20px}
+.tip,.warn{border-radius:12px;padding:12px 14px;margin-top:14px}
+.tip{background:rgba(95,179,58,.12);border:1px solid rgba(95,179,58,.45)}
+.warn{background:rgba(224,82,74,.12);border:1px solid rgba(224,82,74,.45)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;user-select:none}
+.steps li input{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--grass);cursor:pointer}
+.steps li b{display:block}
+.steps li span{color:var(--muted);font-size:15px}
+.steps li.done{opacity:.6}
+.steps li.done b{text-decoration:line-through}
+/* crafting */
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.recipe{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.recipe .row{display:flex;align-items:center;gap:10px}
+.cg{display:grid;gap:3px;background:#0d0f13;padding:4px;border-radius:6px}
+.cg.g3{grid-template-columns:repeat(3,30px)}
+.cg.g2{grid-template-columns:repeat(2,30px)}
+.cg.g1{grid-template-columns:30px}
+.c{width:30px;height:30px;border-radius:3px;background:#2a2f38;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:rgba(0,0,0,.65)}
+.c.P{background:#b98a4f}.c.L{background:#6b4a2b;color:#e8d3b5}.c.S{background:#8a6a42;background-image:linear-gradient(90deg,transparent 40%,#5a4026 40%,#5a4026 60%,transparent 60%)}
+.c.C{background:#7d8188}.c.I{background:#d9d9d9}.c.K{background:#2b2b2b;color:#bbb}.c.W{background:#f2f2f2}.c.H{background:#d8b64a}.c.D{background:#5fe0d6}.c.R{background:#c94a3d}
+.arrow{font-size:22px;color:var(--muted)}
+.out{font-weight:700}
+.recipe small{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px;color:var(--muted);font-size:14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .c{width:18px;height:18px;font-size:0}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.tbl{overflow-x:auto;border-radius:12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.tag.r{color:#ff8f88;border-color:rgba(224,82,74,.6)}.tag.g{color:#9be27a;border-color:rgba(95,179,58,.6)}.tag.y{color:var(--gold);border-color:rgba(242,193,78,.6)}
+.tiers{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tiers .t{padding:8px 12px;border-radius:10px;font-weight:700;color:#111}
+kbd{display:inline-block;min-width:26px;text-align:center;padding:2px 7px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);border-bottom-width:3px;font:600 14px ui-monospace,monospace;color:var(--text)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
+button.reset{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
+button.reset:hover{border-color:var(--red)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-card">
+      <h1>Minecraft: <span>виживання для новачка</span></h1>
+      <p>Від першого удару по дереву до походу в Незер. Відмічай кроки — прогрес збережеться в цьому браузері.</p>
+      <div class="progress">
+        <div class="bar"><i id="bar"></i></div>
+        <small id="ptext">0 з 0 кроків виконано</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#controls">Керування</a>
+  <a href="#day1">Перший день</a>
+  <a href="#night">Перша ніч</a>
+  <a href="#craft">Крафти</a>
+  <a href="#food">Їжа</a>
+  <a href="#mobs">Моби</a>
+  <a href="#tools">Інструменти</a>
+  <a href="#ores">Руди й шахти</a>
+  <a href="#base">База</a>
+  <a href="#next">Що далі</a>
+  <a href="#mistakes">Помилки</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="controls">
+  <h2><span class="n">0</span>Керування та основи</h2>
+  <p class="lead">Клавіші для Java Edition на ПК. На Bedrock (телефон, консолі) дії ті самі, лише кнопки інші.</p>
+  <div class="grid">
+    <div class="card"><h3>Рух</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — ходьба, <kbd>Space</kbd> — стрибок, <kbd>Shift</kbd> — присісти (не впадеш з краю), <kbd>Ctrl</kbd> — біг.</p></div>
+    <div class="card"><h3>Дії</h3><p>Ліва кнопка миші — бити та ламати блоки (тримай). Права — ставити блок, їсти, відкривати скрині.</p></div>
+    <div class="card"><h3>Інвентар</h3><p><kbd>E</kbd> — інвентар і сітка крафту 2×2, <kbd>Q</kbd> — викинути предмет, <kbd>1</kbd>–<kbd>9</kbd> — слоти панелі.</p></div>
+    <div class="card"><h3>Корисне</h3><p><kbd>F3</kbd> — координати (рядок XYZ), <kbd>F5</kbd> — вид від третьої особи. На Bedrock координати вмикаються в налаштуваннях світу.</p></div>
+  </div>
+  <div class="tip"><b>Як влаштований час.</b> Повна доба триває 20 хвилин: приблизно 10 хвилин дня, потім захід сонця і близько 7 хвилин ночі. Уночі з'являються ворожі моби, тож перший день треба витратити з розумом.</div>
+</section>
+
+<section id="day1">
+  <h2><span class="n">1</span>Перший день: план на 10 хвилин</h2>
+  <p class="lead">Роби по порядку. Натисни на крок, щоб відмітити його.</p>
+  <ul class="steps">
+    <li data-id="d1"><input type="checkbox"><div><b>Нарубай 10–15 колод дерева</b><span>Тримай ліву кнопку на стовбурі. Руками можна, просто повільно.</span></div></li>
+    <li data-id="d2"><input type="checkbox"><div><b>Зроби дошки й верстак</b><span>В інвентарі (<kbd>E</kbd>) поклади колоду → 4 дошки. 4 дошки квадратом → верстак. Постав його на землю.</span></div></li>
+    <li data-id="d3"><input type="checkbox"><div><b>Скрафти палиці й дерев'яну кирку</b><span>Дерев'яна кирка потрібна лише для того, щоб добути перший камінь.</span></div></li>
+    <li data-id="d4"><input type="checkbox"><div><b>Добудь 20+ каменю (бруківки)</b><span>Сірий камінь видно на схилах пагорбів або під шаром землі.</span></div></li>
+    <li data-id="d5"><input type="checkbox"><div><b>Зроби кам'яні інструменти</b><span>Кирка, сокира, меч, лопата з бруківки — вони вдвічі кращі за дерев'яні.</span></div></li>
+    <li data-id="d6"><input type="checkbox"><div><b>Знайди вугілля</b><span>Камінь із чорними плямами. Часто видно на поверхні скель.</span></div></li>
+    <li data-id="d7"><input type="checkbox"><div><b>Зроби смолоскипи</b><span>Вугілля над палицею → 4 смолоскипи. Немає вугілля? Спали колоду в печі — вийде деревне вугілля.</span></div></li>
+    <li data-id="d8"><input type="checkbox"><div><b>Здобудь їжу</b><span>Корови, свині, кури, вівці. Сире м'ясо краще засмажити в печі.</span></div></li>
+    <li data-id="d9"><input type="checkbox"><div><b>Збери 3 вовни з овець</b><span>Для ліжка потрібна вовна одного кольору. Ножиці не обов'язкові — вистачить убити вівцю.</span></div></li>
+    <li data-id="d10"><input type="checkbox"><div><b>Скрафти піч і ліжко</b><span>Піч — 8 бруківки по колу. Ліжко — 3 вовни + 3 дошки.</span></div></li>
+  </ul>
+  <div class="tip"><b>Порада:</b> не відходь далеко від місця появи, поки немає ліжка. Запам'ятай координати (<kbd>F3</kbd>), щоб знайти дорогу назад.</div>
+</section>
+
+<section id="night">
+  <h2><span class="n">2</span>Перша ніч: як пережити</h2>
+  <p class="lead">Сонце сідає — час ховатися. Три варіанти від найпростішого:</p>
+  <div class="grid">
+    <div class="card"><h3>🛏️ Ліжко</h3><p>Найкращий варіант. Постав ліжко, натисни правою кнопкою — ніч одразу мине. Ліжко ще й стає точкою відродження. Поруч не мають бути вороги.</p></div>
+    <div class="card"><h3>🧱 Бункер</h3><p>Викопай яму в землі на 3 блоки вниз, закрий стелю блоком над головою. Постав смолоскип усередині. Можна крафтити й плавити, поки чекаєш ранку.</p></div>
+    <div class="card"><h3>🏠 Хатинка</h3><p>Чотири стіни, дах, двері. Обов'язково світло всередині: у темряві моби можуть з'явитися просто в домі.</p></div>
+  </div>
+  <ul class="steps" style="margin-top:14px">
+    <li data-id="n1"><input type="checkbox"><div><b>Пережив першу ніч</b><span>Без жодної смерті — бонусні очки самоповаги.</span></div></li>
+    <li data-id="n2"><input type="checkbox"><div><b>Поставив скриню</b><span>Склади зайве в скриню, щоб не втратити все після смерті.</span></div></li>
+  </ul>
+  <div class="warn"><b>Не стій біля дверей і вікон зі скла вночі на вулиці.</b> Зомбі можуть ламати дерев'яні двері на складності «Важко». Краще ставити двері так, щоб перед ними був ще один блок або ступінька.</div>
+</section>
+
+<section id="craft">
+  <h2><span class="n">3</span>Найважливіші крафти</h2>
+  <p class="lead">Розкладай предмети на верстаку саме так, як на схемі. Порожні клітинки — нічого не клади.</p>
+  <div class="legend">
+    <span><i class="c L"></i>колода</span><span><i class="c P"></i>дошки</span><span><i class="c S"></i>палиця</span><span><i class="c C"></i>бруківка</span>
+    <span><i class="c K"></i>вугілля</span><span><i class="c W"></i>вовна</span><span><i class="c I"></i>залізо</span><span><i class="c H"></i>пшениця</span>
+  </div>
+  <div class="recipes" id="recipes"></div>
+  <div class="tip"><b>Правило інструментів:</b> кирка, сокира, меч і лопата робляться за однаковими схемами з будь-якого матеріалу: дошки → бруківка → залізо → діаманти. Просто заміни матеріал.</div>
+</section>
+
+<section id="food">
+  <h2><span class="n">4</span>Їжа та голод</h2>
+  <p class="lead">Шкала голоду — це «курячі ніжки» праворуч унизу. Коли вона повна, здоров'я відновлюється само. Коли порожня — ти втрачаєш здоров'я.</p>
+  <div class="tbl"><table>
+    <tr><th>Їжа</th><th>Як отримати</th><th>Наскільки ситна</th></tr>
+    <tr><td>Смажена яловичина / свинина</td><td>Корови й свині → засмажити в печі</td><td><span class="tag g">Чудово</span></td></tr>
+    <tr><td>Смажена баранина, курятина</td><td>Вівці, кури → засмажити</td><td><span class="tag g">Добре</span></td></tr>
+    <tr><td>Хліб</td><td>3 пшениці в ряд</td><td><span class="tag y">Нормально</span></td></tr>
+    <tr><td>Печена картопля</td><td>Картоплю з ферми засмажити</td><td><span class="tag y">Нормально</span></td></tr>
+    <tr><td>Яблука</td><td>Іноді випадають з листя дуба</td><td><span class="tag y">Перекус</span></td></tr>
+    <tr><td>Гниле м'ясо</td><td>Від зомбі</td><td><span class="tag r">Лише в крайньому разі</span> — може отруїти</td></tr>
+  </table></div>
+  <ul class="steps" style="margin-top:14px">
+    <li data-id="f1"><input type="checkbox"><div><b>Посадив пшеницю</b><span>Бий траву — випадуть насіння. Скопай землю мотикою біля води й посади.</span></div></li>
+    <li data-id="f2"><input type="checkbox"><div><b>Зробив загін для тварин</b><span>Заведи 2 корови пшеницею в огорожу. Нагодуй обох — з'явиться теля.</span></div></li>
+  </ul>
+</section>
+
+<section id="mobs">
+  <h2><span class="n">5</span>Моби: кого боятися</h2>
+  <p class="lead">Ворожі моби з'являються в темряві: вночі, у печерах і в неосвітлених кімнатах.</p>
+  <div class="tbl"><table>
+    <tr><th>Моб</th><th>Небезпека</th><th>Як боротися</th></tr>
+    <tr><td><b>Зомбі</b></td><td><span class="tag y">Середня</span></td><td>Повільний. Бий мечем і відступай. Вранці горить на сонці.</td></tr>
+    <tr><td><b>Скелет</b></td><td><span class="tag r">Висока</span></td><td>Стріляє з лука. Ховайся за блоками, підходь зигзагом, використовуй щит.</td></tr>
+    <tr><td><b>Кріпер</b></td><td><span class="tag r">Висока</span></td><td>Тихо підходить і вибухає. Почув шипіння — тікай. Бий і відходь, не давай підійти впритул.</td></tr>
+    <tr><td><b>Павук</b></td><td><span class="tag y">Середня</span></td><td>Лазить по стінах. Удень нейтральний, якщо його не чіпати.</td></tr>
+    <tr><td><b>Ендермен</b></td><td><span class="tag r">Висока</span></td><td>Не дивись йому в очі! Якщо розлютив — стань під дах висотою 2 блоки або біля води.</td></tr>
+    <tr><td><b>Утопленик</b></td><td><span class="tag y">Середня</span></td><td>Живе у воді, деякі мають тризуб. Не плавай уночі.</td></tr>
+    <tr><td><b>Фантом</b></td><td><span class="tag y">Середня</span></td><td>З'являється, якщо не спати 3+ ночі. Рішення просте: спи в ліжку.</td></tr>
+    <tr><td><b>Відьма</b></td><td><span class="tag r">Висока</span></td><td>Кидає зілля. Новачкам краще обійти.</td></tr>
+  </table></div>
+  <div class="tip"><b>Світло — головний захист.</b> Смолоскипи навколо бази не дають мобам з'являтися поруч.</div>
+</section>
+
+<section id="tools">
+  <h2><span class="n">6</span>Інструменти та броня</h2>
+  <p class="lead">Що краще матеріал, то швидше копаєш і тим довше служить інструмент.</p>
+  <div class="tiers">
+    <span class="t" style="background:#b98a4f">Дерево</span><span class="arrow">→</span>
+    <span class="t" style="background:#9ba0a8">Камінь</span><span class="arrow">→</span>
+    <span class="t" style="background:#e4e4e4">Залізо</span><span class="arrow">→</span>
+    <span class="t" style="background:#5fe0d6">Діамант</span><span class="arrow">→</span>
+    <span class="t" style="background:#5a4d57;color:#eee">Незерит</span>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><h3>Що чим добувати</h3><ul>
+      <li>Камінь, вугілля — будь-яка кирка</li>
+      <li>Залізо, мідь, лазурит — кам'яна або краща</li>
+      <li>Золото, діаманти, редстоун, смарагди — залізна або краща</li>
+      <li>Обсидіан — тільки діамантова</li>
+    </ul></div>
+    <div class="card"><h3>Броня</h3><p>Повний комплект: шолом (5 злитків), нагрудник (8), штани (7), чоботи (4). Залізна броня — головна ціль першого тижня. Вона різко зменшує шкоду.</p></div>
+    <div class="card"><h3>Щит</h3><p>Дешевий і дуже корисний: блокує стріли скелетів і вибух кріпера. Тримай у другій руці, правою кнопкою — блок.</p></div>
+  </div>
+  <ul class="steps" style="margin-top:14px">
+    <li data-id="t1"><input type="checkbox"><div><b>Маю повну залізну броню</b><span>Переплав залізну руду в печі → злитки.</span></div></li>
+    <li data-id="t2"><input type="checkbox"><div><b>Маю щит</b><span>6 дошок + 1 залізо.</span></div></li>
+    <li data-id="t3"><input type="checkbox"><div><b>Маю відро води</b><span>Рятує від падіння з висоти та від лави.</span></div></li>
+  </ul>
+</section>
+
+<section id="ores">
+  <h2><span class="n">7</span>Руди та шахти</h2>
+  <p class="lead">Висота — це координата Y (<kbd>F3</kbd>). Таблиця для версій 1.18 і новіших.</p>
+  <div class="tbl"><table>
+    <tr><th>Руда</th><th>Де шукати (Y)</th><th>Навіщо</th></tr>
+    <tr><td>Вугілля</td><td>Від поверхні до гір, найбільше близько 95</td><td>Смолоскипи, паливо</td></tr>
+    <tr><td>Мідь</td><td>Близько 48</td><td>Блоки, громовідвід, підзорна труба</td></tr>
+    <tr><td>Залізо</td><td>Близько 16, а також високо в горах</td><td>Броня, інструменти, відро, щит</td></tr>
+    <tr><td>Лазурит</td><td>Близько 0</td><td>Зачарування</td></tr>
+    <tr><td>Золото</td><td>Близько −16</td><td>Золоті яблука, торгівля з піглінами</td></tr>
+    <tr><td>Редстоун</td><td>Від −32 і нижче</td><td>Механізми</td></tr>
+    <tr><td>Діаманти</td><td>Від −50 до −59</td><td>Найкращі інструменти й броня</td></tr>
+  </table></div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><h3>Як копати безпечно</h3><ul>
+      <li>Ніколи не копай прямо під собою</li>
+      <li>Не копай прямо над головою — може впасти гравій або лава</li>
+      <li>Іди сходами: копай вниз «драбинкою»</li>
+      <li>Став смолоскипи кожні 8–10 блоків</li>
+    </ul></div>
+    <div class="card"><h3>Шахта-тунель</h3><p>Спустися на потрібну висоту, копай довгий тунель 1×2, а від нього бічні гілки через кожні 2–3 блоки. Так видно найбільше руди.</p></div>
+  </div>
+  <div class="warn"><b>Лава.</b> Нижче рівня Y −54 багато озер лави. Чуєш булькання — обережно. Завжди май відро води та блоки під рукою. Якщо загорівся — стрибай у воду.</div>
+  <ul class="steps" style="margin-top:14px">
+    <li data-id="o1"><input type="checkbox"><div><b>Знайшов залізо</b><span>Камінь з бежево-рожевими плямами.</span></div></li>
+    <li data-id="o2"><input type="checkbox"><div><b>Знайшов перший діамант</b><span>Блакитні кристали в камені. Копати тільки залізною киркою!</span></div></li>
+  </ul>
+</section>
+
+<section id="base">
+  <h2><span class="n">8</span>Будуємо базу</h2>
+  <div class="grid">
+    <div class="card"><h3>Де ставити</h3><p>Біля води, дерев і тварин. Рівнина або край лісу — ідеально. Запиши координати бази.</p></div>
+    <div class="card"><h3>Що має бути всередині</h3><ul>
+      <li>Ліжко</li><li>Верстак і 2–3 печі</li><li>Скрині для ресурсів</li><li>Багато світла</li>
+    </ul></div>
+    <div class="card"><h3>Навколо</h3><ul>
+      <li>Ферма пшениці, моркви, картоплі</li><li>Загін для тварин</li><li>Смолоскипи по периметру</li><li>Огорожа від мобів</li>
+    </ul></div>
+  </div>
+  <ul class="steps" style="margin-top:14px">
+    <li data-id="b1"><input type="checkbox"><div><b>Побудував постійний будинок</b><span>З дверима, світлом і ліжком.</span></div></li>
+    <li data-id="b2"><input type="checkbox"><div><b>Освітив територію навколо</b><span>Жодного темного куточка поруч із домом.</span></div></li>
+  </ul>
+</section>
+
+<section id="next">
+  <h2><span class="n">9</span>Що далі</h2>
+  <p class="lead">Коли маєш залізо, їжу й базу — гра тільки починається.</p>
+  <div class="grid">
+    <div class="card"><h3>📚 Зачарування</h3><p>Стіл зачарувань: 1 книга, 2 діаманти, 4 обсидіани. Навколо постав 15 книжкових полиць для найсильніших зачарувань.</p></div>
+    <div class="card"><h3>🔥 Незер</h3><p>Портал: рамка з обсидіану 4×5 (кути можна не ставити), запалити кресалом. Перед походом: залізна броня, їжа, блоки, лук. Надягни хоч одну золоту річ, щоб пігліни не нападали.</p></div>
+    <div class="card"><h3>🏘️ Села</h3><p>Жителі торгують за смарагди: можна отримати зачаровані книги, інструменти й їжу. Захищай село вночі.</p></div>
+    <div class="card"><h3>🐉 Енд</h3><p>Фінальна мета: знайти фортецю за допомогою очей Ендера й перемогти дракона. Але це вже зовсім інша історія.</p></div>
+  </div>
+  <ul class="steps" style="margin-top:14px">
+    <li data-id="x1"><input type="checkbox"><div><b>Зробив стіл зачарувань</b><span>Потрібна діамантова кирка для обсидіану.</span></div></li>
+    <li data-id="x2"><input type="checkbox"><div><b>Побував у Незері</b><span>І повернувся живим.</span></div></li>
+  </ul>
+</section>
+
+<section id="mistakes">
+  <h2><span class="n">!</span>Типові помилки новачків</h2>
+  <div class="grid">
+    <div class="card"><p>❌ Копати прямо вниз — так легко впасти в лаву або печеру.</p></div>
+    <div class="card"><p>❌ Носити все з собою. Після смерті речі лежать лише 5 хвилин — складай цінне в скриню.</p></div>
+    <div class="card"><p>❌ Йти в печеру без смолоскипів і їжі.</p></div>
+    <div class="card"><p>❌ Бити ендермена «просто подивитися», що буде.</p></div>
+    <div class="card"><p>❌ Забувати, де база. Записуй координати.</p></div>
+    <div class="card"><p>❌ Копати діаманти кам'яною киркою — вони просто зникнуть.</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p>Неофіційний фанатський гайд. Minecraft — торгова марка Mojang Studios; цей сайт не пов'язаний із Mojang чи Microsoft.</p>
+  <button class="reset" id="reset">Скинути прогрес</button>
+</div></footer>
+
+<script>
+// Recipes: grid codes — P planks, L log, S stick, C cobblestone, K coal, W wool, I iron, H wheat, "" empty
+const R=[
+  {n:"Дошки",o:"×4",g:1,c:["L"],note:"З будь-якого дерева"},
+  {n:"Палиці",o:"×4",g:1,c:["P","P"],note:"2 дошки одна над одною"},
+  {n:"Верстак",o:"×1",g:2,c:["P","P","P","P"],note:"Можна в інвентарі"},
+  {n:"Кирка",o:"×1",g:3,c:["C","C","C","","S","","","S",""],note:"Тут кам'яна"},
+  {n:"Сокира",o:"×1",g:3,c:["C","C","","C","S","","","S",""],note:"Рубає дерево швидше"},
+  {n:"Меч",o:"×1",g:3,c:["","C","","","C","","","S",""],note:"Для бою"},
+  {n:"Лопата",o:"×1",g:3,c:["","C","","","S","","","S",""],note:"Земля, пісок, гравій"},
+  {n:"Смолоскипи",o:"×4",g:1,c:["K","S"],note:"Вугілля або деревне вугілля"},
+  {n:"Піч",o:"×1",g:3,c:["C","C","C","C","","C","C","C","C"],note:"Смажить їжу, плавить руду"},
+  {n:"Скриня",o:"×1",g:3,c:["P","P","P","P","","P","P","P","P"],note:"27 слотів сховища"},
+  {n:"Ліжко",o:"×1",g:3,c:["","","","W","W","W","P","P","P"],note:"Вовна одного кольору"},
+  {n:"Щит",o:"×1",g:3,c:["P","I","P","P","P","P","","P",""],note:"Блокує стріли й вибухи"},
+  {n:"Відро",o:"×1",g:3,c:["","","","I","","I","","I",""],note:"Для води та лави"},
+  {n:"Хліб",o:"×1",g:3,c:["","","","H","H","H","","",""],note:"Проста їжа з ферми"},
+];
+const names={P:"дошки",L:"колода",S:"палиця",C:"бруківка",K:"вугілля",W:"вовна",I:"залізо",H:"пшениця"};
+const box=document.getElementById("recipes");
+R.forEach(r=>{
+  const el=document.createElement("div");el.className="recipe";
+  const cells=r.c.map(k=>`<div class="c ${k}" title="${names[k]||""}">${k==="L"?"":""}</div>`).join("");
+  el.innerHTML=`<div class="row"><div class="cg g${r.g}">${cells}</div><span class="arrow">→</span><div class="out">${r.n}<br><small>${r.o}</small></div></div><small>${r.note}</small>`;
+  box.appendChild(el);
+});
+
+// Checklist with saved progress
+const KEY="mc-guide-progress";
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){saved={}}
+const items=[...document.querySelectorAll(".steps li")];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+function update(){
+  const done=items.filter(li=>saved[li.dataset.id]).length;
+  document.getElementById("bar").style.width=(done/items.length*100)+"%";
+  document.getElementById("ptext").textContent=`${done} з ${items.length} кроків виконано`+(done===items.length?" — ти вже не новачок! 🎉":"");
+}
+items.forEach(li=>{
+  const cb=li.querySelector("input");
+  const set=v=>{cb.checked=v;li.classList.toggle("done",v);if(v)saved[li.dataset.id]=1;else delete saved[li.dataset.id]};
+  set(!!saved[li.dataset.id]);
+  li.addEventListener("click",e=>{if(e.target!==cb)cb.checked=!cb.checked;set(cb.checked);save();update()});
+});
+document.getElementById("reset").onclick=()=>{saved={};save();items.forEach(li=>{li.querySelector("input").checked=false;li.classList.remove("done")});update()};
+update();
+</script>
+</body>
+</html>
